@@ -123,7 +123,8 @@ body {
 }
 
 .back-btn,
-.watch-fullscreen-btn {
+.watch-fullscreen-btn,
+.games-fullscreen-btn {
   background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 215, 0, 0.2));
   border: 2px solid var(--primary);
   width: 50px;
@@ -138,13 +139,15 @@ body {
 }
 
 .back-btn:hover,
-.watch-fullscreen-btn:hover {
+.watch-fullscreen-btn:hover,
+.games-fullscreen-btn:hover {
   background: linear-gradient(135deg, rgba(255, 165, 0, 0.3), rgba(255, 215, 0, 0.3));
   transform: scale(1.05);
 }
 
 .back-btn .lucid-icon,
-.watch-fullscreen-btn .lucid-icon {
+.watch-fullscreen-btn .lucid-icon,
+.games-fullscreen-btn .lucid-icon {
   width: 24px;
   height: 24px;
 }
@@ -156,6 +159,39 @@ body {
   -webkit-text-fill-color: transparent;
   background-clip: text;
   flex: 1;
+}
+
+.games-source-dropdown {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.games-select {
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.1), rgba(255, 215, 0, 0.1));
+  border: 2px solid var(--primary);
+  color: var(--text-primary);
+  padding: 10px 15px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.games-select:hover {
+  background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 215, 0, 0.2));
+  box-shadow: 0 0 15px rgba(255, 165, 0, 0.4);
+}
+
+.games-select:focus {
+  outline: none;
+  box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+}
+
+.games-select option {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
 }
 
 .divider {
