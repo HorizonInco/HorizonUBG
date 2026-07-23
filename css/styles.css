@@ -121,7 +121,8 @@ body {
   margin-bottom: 20px;
 }
 
-.back-btn {
+.back-btn,
+.watch-fullscreen-btn {
   background: linear-gradient(135deg, rgba(255, 165, 0, 0.2), rgba(255, 215, 0, 0.2));
   border: 2px solid var(--primary);
   width: 50px;
@@ -135,12 +136,14 @@ body {
   color: var(--primary);
 }
 
-.back-btn:hover {
+.back-btn:hover,
+.watch-fullscreen-btn:hover {
   background: linear-gradient(135deg, rgba(255, 165, 0, 0.3), rgba(255, 215, 0, 0.3));
   transform: scale(1.05);
 }
 
-.back-btn .lucid-icon {
+.back-btn .lucid-icon,
+.watch-fullscreen-btn .lucid-icon {
   width: 24px;
   height: 24px;
 }
@@ -151,6 +154,7 @@ body {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  flex: 1;
 }
 
 .divider {
@@ -250,6 +254,22 @@ body {
   font-weight: 600;
   text-align: center;
   color: var(--text-primary);
+}
+
+.watch-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.watch-content iframe {
+  width: 100%;
+  height: 100%;
+  border: 2px solid var(--primary);
+  border-radius: 12px;
+  background: var(--bg-secondary);
 }
 
 .iframe-container {
@@ -455,13 +475,6 @@ input:checked + .slider:before {
   font-size: 14px;
   color: var(--text-secondary);
   font-style: italic;
-}
-
-.watch-content {
-  text-align: center;
-  font-size: 18px;
-  color: var(--text-secondary);
-  margin-top: 40px;
 }
 
 ::-webkit-scrollbar {

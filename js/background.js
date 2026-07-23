@@ -1,6 +1,6 @@
 class BackgroundManager {
   constructor() {
-    this.currentBackground = localStorage.getItem('horizon-bg') || 'off';
+    this.currentBackground = localStorage.getItem('horizon-bg') || 'default';
     this.init();
   }
 
@@ -11,6 +11,7 @@ class BackgroundManager {
 
   applyBackground(bg) {
     document.body.classList.remove(
+      'bg-default',
       'bg-grid',
       'bg-circles',
       'bg-stripes',
@@ -19,9 +20,7 @@ class BackgroundManager {
       'bg-largecircles',
       'bg-off'
     );
-    if (bg !== 'off') {
-      document.body.classList.add(`bg-${bg}`);
-    }
+    document.body.classList.add(`bg-${bg}`);
     this.currentBackground = bg;
     localStorage.setItem('horizon-bg', bg);
     this.updateBackgroundUI();
