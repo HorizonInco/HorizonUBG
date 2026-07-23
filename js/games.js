@@ -18,7 +18,7 @@ class GamesManager {
     fetch(this.ugsApiUrl)
       .then(res => res.json())
       .then(data => {
-        this.games = (data.games || []).map(game => {
+        this.games = (data || []).map(game => {
           const categoryId = game.category || 1;
           const htmlUrl = this.ugsHtmlUrls[categoryId] || this.ugsHtmlUrls[1];
           return {
