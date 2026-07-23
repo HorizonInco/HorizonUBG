@@ -3,9 +3,9 @@ class GamesManager {
     this.games = [];
     this.ugsApiUrl = 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-json@main/games.json';
     this.ugsHtmlUrls = {
-      1: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-1@main/',
-      2: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-2@main/',
-      3: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-3@main/'
+      1: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-1@main/index.html?game=',
+      2: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-2@main/index.html?game=',
+      3: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-3@main/index.html?game='
     };
     this.init();
   }
@@ -20,10 +20,10 @@ class GamesManager {
       .then(data => {
         this.games = (data || []).map(game => {
           const categoryId = game.category || 1;
-          const htmlUrl = this.ugsHtmlUrls[categoryId] || this.ugsHtmlUrls[1];
+          const baseUrl = this.ugsHtmlUrls[categoryId] || this.ugsHtmlUrls[1];
           return {
             name: game.name,
-            url: htmlUrl + game.src
+            url: baseUrl + (game.src || game.id || game.name)
           };
         });
         this.renderGames();
