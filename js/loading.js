@@ -1,15 +1,19 @@
 function showLoading() {
   const loading = document.getElementById('loading');
-  loading.classList.remove('hidden');
+  if (loading) {
+    loading.classList.remove('hidden');
+  }
 }
 
 function hideLoading() {
   const loading = document.getElementById('loading');
-  loading.classList.add('hidden');
+  if (loading) {
+    setTimeout(() => {
+      loading.classList.add('hidden');
+    }, 100);
+  }
 }
 
 window.addEventListener('load', () => {
-  setTimeout(() => {
-    hideLoading();
-  }, 500);
+  hideLoading();
 });

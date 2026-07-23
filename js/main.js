@@ -16,11 +16,13 @@ class EscapeKeyManager {
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         const iframeContainer = document.getElementById('iframeContainer');
-        if (iframeContainer.classList.contains('active')) {
+        const watchIframe = document.getElementById('watchIframe');
+        
+        if (iframeContainer && iframeContainer.classList.contains('active')) {
           if (this.escLockEnabled) {
             if (!this.escPressedAt) {
               this.escPressedAt = Date.now();
-              this.startEscTimer();
+              this.startEscTimer('app');
             }
             e.preventDefault();
           } else {
@@ -37,16 +39,19 @@ class EscapeKeyManager {
     });
   }
 
-  startEscTimer() {
+  startEscTimer(type) {
     const checkEsc = () => {
       if (this.escPressedAt && Date.now() - this.escPressedAt >= this.escRequiredDuration) {
-        const iframe = document.getElementById('iframeElement');
-        if (document.fullscreenElement) {
-          document.exitFullscreen().then(() => {
+        if (type === 'app') {
+          if (document.fullscreenElement) {
+            document.exitFullscreen().then(() => {
+              appsManager.closeIframe();
+            }).catch(() => {
+              appsManager.closeIframe();
+            });
+          } else {
             appsManager.closeIframe();
-          });
-        } else {
-          appsManager.closeIframe();
+          }
         }
         this.escPressedAt = null;
       } else if (this.escPressedAt) {
@@ -58,11 +63,13 @@ class EscapeKeyManager {
 
   setupToggleListener() {
     const toggle = document.getElementById('escLockToggle');
-    toggle.checked = this.escLockEnabled;
-    toggle.addEventListener('change', () => {
-      this.escLockEnabled = toggle.checked;
-      localStorage.setItem('horizon-esc-lock', this.escLockEnabled);
-    });
+    if (toggle) {
+      toggle.checked = this.escLockEnabled;
+      toggle.addEventListener('change', () => {
+        this.escLockEnabled = toggle.checked;
+        localStorage.setItem('horizon-esc-lock', this.escLockEnabled);
+      });
+    }
   }
 
   updateToggleUI() {
@@ -76,10 +83,10 @@ class EscapeKeyManager {
 const escapeKeyManager = new EscapeKeyManager();
 
 document.addEventListener('click', (e) => {
-  if (e.target.closest('.nav-circle, .game-box, .app-square')) {
+  if (e.target.closest('.nav-circle')) {
     showLoading();
     setTimeout(() => {
       hideLoading();
-    }, 300);
+    }, 100);
   }
 });
