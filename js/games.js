@@ -1,8 +1,6 @@
 class GamesManager {
   constructor() {
-    this.horizonGames = [];
-    this.keyGames = [];
-    this.currentSource = localStorage.getItem('horizon-games-source') || 'horizon';
+    this.games = [];
     this.ugsApiUrl = 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-json@main/games.json';
     this.ugsHtmlUrls = {
       1: 'https://cdn.jsdelivr.net/gh/Sea-Math/ugs-1@main/',
@@ -13,43 +11,14 @@ class GamesManager {
   }
 
   init() {
-    this.setupSourceSwitcher();
-    this.loadHorizonGames();
-    this.loadKeyGames();
-    this.renderGames();
+    this.loadGames();
   }
 
-  setupSourceSwitcher() {
-    const select = document.getElementById('gamesSourceSelect');
-    if (select) {
-      select.value = this.currentSource;
-      select.addEventListener('change', (e) => {
-        this.currentSource = e.target.value;
-        localStorage.setItem('horizon-games-source', this.currentSource);
-        this.renderGames();
-      });
-    }
-  }
-
-  loadHorizonGames() {
-    fetch('json/games.json')
-      .then(res => res.json())
-      .then(data => {
-        this.horizonGames = data.games || [];
-        if (this.currentSource === 'horizon') {
-          this.renderGames();
-        }
-      })
-      .catch(() => {
-        this.horizonGames = [];
-      });
-  }
-
-  loadKeyGames() {
+  loadGames() {
     fetch(this.ugsApiUrl)
       .then(res => res.json())
       .then(data => {
-        this.keyGames = (data.games || []).map(game => {
+        this.games = (data.games || []).map(game => {
           const categoryId = game.category || 1;
           const htmlUrl = this.ugsHtmlUrls[categoryId] || this.ugsHtmlUrls[1];
           return {
@@ -57,12 +26,11 @@ class GamesManager {
             url: htmlUrl + game.src
           };
         });
-        if (this.currentSource === 'key') {
-          this.renderGames();
-        }
+        this.renderGames();
       })
-      .catch(() => {
-        this.keyGames = [];
+      .catch(err => {
+        console.error('Error loading games:', err);
+        this.renderGames();
       });
   }
 
@@ -70,15 +38,13 @@ class GamesManager {
     const grid = document.getElementById('gamesGrid');
     if (!grid) return;
     grid.innerHTML = '';
-    
-    const games = this.currentSource === 'key' ? this.keyGames : this.horizonGames;
 
-    if (games.length === 0) {
-      grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">No games available</p>';
+    if (this.games.length === 0) {
+      grid.innerHTML = '<p style="grid-column: 1/-1; text-align: center; color: var(--text-secondary);">Loading games...</p>';
       return;
     }
 
-    games.forEach(game => {
+    this.games.forEach(game => {
       const gameBox = document.createElement('div');
       gameBox.className = 'game-box';
       gameBox.innerHTML = `
@@ -89,9 +55,7 @@ class GamesManager {
         <span>${game.name}</span>
       `;
       gameBox.addEventListener('click', () => {
-        if (this.currentSource === 'key' && game.url) {
-          this.openGameIframe(game.url, game.name);
-        }
+        this.openGameIframe(game.url, game.name);
       });
       grid.appendChild(gameBox);
     });
@@ -101,9 +65,9 @@ class GamesManager {
     const iframe = document.getElementById('iframeElement');
     const container = document.getElementById('iframeContainer');
     if (iframe && container) {
+      showLoading();
       iframe.src = url;
       container.classList.add('active');
-      showLoading();
       setTimeout(() => {
         hideLoading();
       }, 300);
