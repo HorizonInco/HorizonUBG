@@ -145,9 +145,16 @@
                     </svg>
                 </button>
                 <h2>HorizonWatch</h2>
+                <button class="watch-fullscreen-btn">
+                    <svg class="lucid-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    </svg>
+                </button>
             </div>
             <div class="divider"></div>
-            <div class="watch-content">Coming soon...</div>
+            <div class="watch-content">
+                <iframe id="watchIframe" src="https://cineby.sc/" allow="fullscreen" allowfullscreen></iframe>
+            </div>
         </div>
 
         <div id="settingsPage" class="page">
@@ -199,6 +206,20 @@
                 <div class="settings-section">
                     <h3>Background</h3>
                     <div class="background-grid">
+                        <div class="bg-square" data-bg="default">
+                            <svg viewBox="0 0 100 100" class="bg-preview">
+                                <defs>
+                                    <linearGradient id="default-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" style="stop-color:rgba(255,165,0,0.15)"/>
+                                        <stop offset="100%" style="stop-color:rgba(255,215,0,0.15)"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="100" height="100" fill="url(#default-grad)"/>
+                                <circle cx="30" cy="30" r="25" fill="none" stroke="rgba(255,165,0,0.2)" stroke-width="1"/>
+                                <circle cx="70" cy="70" r="25" fill="none" stroke="rgba(255,215,0,0.2)" stroke-width="1"/>
+                            </svg>
+                            <span>Default</span>
+                        </div>
                         <div class="bg-square" data-bg="grid">
                             <svg viewBox="0 0 100 100" class="bg-preview">
                                 <defs>
@@ -298,6 +319,7 @@
     <script src="js/apps.js"></script>
     <script src="js/games.js"></script>
     <script src="js/loading.js"></script>
+    <script src="js/watch.js"></script>
     <script src="js/main.js"></script>
 </body>
 </html>
