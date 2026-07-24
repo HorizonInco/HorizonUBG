@@ -10,7 +10,7 @@ function hideLoading() {
   if (loading) {
     setTimeout(() => {
       loading.classList.add('hidden');
-    }, 100);
+    }, 2000);
   }
 }
 

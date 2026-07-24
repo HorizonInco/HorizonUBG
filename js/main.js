@@ -87,6 +87,6 @@ document.addEventListener('click', (e) => {
     showLoading();
     setTimeout(() => {
       hideLoading();
-    }, 100);
+    }, 2000);
   }
 });
